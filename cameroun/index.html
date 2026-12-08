@@ -155,6 +155,23 @@ h1,h2,h3{letter-spacing:-.005em;line-height:1.12}
 .nav-links{gap:18px}
 .nav-links a:hover{border-bottom-color:var(--gold)}
 footer{border-top:3px solid var(--gold)}
+
+.show{background:var(--cream)}
+.car{position:relative}
+.car-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-item{flex:0 0 clamp(260px,38%,460px);min-width:0;scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;box-shadow:0 8px 24px rgba(22,48,92,.08)}
+.car-item img{width:100%;height:clamp(300px,40vw,500px);object-fit:contain;background:var(--mist);border-radius:4px}
+.car-item figcaption{font-size:15px;color:var(--muted);margin-top:10px;font-style:italic}
+.car-ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+.car-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--forest);background:#fff;color:var(--forest);font-size:26px;line-height:1;cursor:pointer}
+.car-btn:hover{background:var(--forest);color:#fff}
+.car-btn:focus-visible,.car-track:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.car-dots{display:flex;gap:8px}
+.car-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(22,48,92,.25);cursor:pointer}
+.car-dots button[aria-selected="true"]{background:var(--ochre);width:26px;border-radius:5px}
+.car-note{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
+@media(max-width:700px){.car-item{flex-basis:82%}}
 </style>
 </head>
 <body>
@@ -200,6 +217,37 @@ footer{border-top:3px solid var(--gold)}
         <li><strong>4</strong><span>appuis ponctuels pour l'événement</span></li>
         <li><strong>3</strong><span>équipes lauréates sous convention de 24 mois</span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+
+<section class="show" id="en-ce-moment" aria-label="En ce moment au Cameroun">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">En ce moment</p>
+        <h2>Rejoignez le Green Hackathon Yaoundé 2027.</h2>
+      </div>
+      <p class="lead">Équipes, coachs et bénévoles : chacun peut prendre part à la deuxième édition. Les bénévoles reçoivent leur carte d'ambassadeur.</p>
+    </div>
+    <div class="car" data-car>
+      <div class="car-track" tabindex="0" aria-label="Affiches et carte d'ambassadeur, faites défiler">
+        <figure class="car-item"><img src="/images/cm/flyer-hackathon.jpg" alt="Affiche du Yaoundé Green Hackathon 2027, 2e édition : 10 équipes d'étudiants, 90 jours, prix de 500 000, 300 000 et 150 000 FCFA" loading="lazy"><figcaption>Yaoundé Green Hackathon 2027 · appel aux équipes</figcaption></figure>
+        <figure class="car-item"><img src="/images/cm/flyer-coachs.jpg" alt="Affiche de l'appel à candidatures pour les coachs du Yaoundé Green Hackathon 2027" loading="lazy"><figcaption>Appel aux coachs · partagez votre expertise</figcaption></figure>
+        <figure class="car-item"><img src="/images/cm/carte-ambassadeur.jpg" alt="Exemple de carte d'ambassadrice bénévole de L'Odyssée de l'environnement" loading="lazy"><figcaption>La carte d'ambassadeur des bénévoles</figcaption></figure>
+        <figure class="car-item"><img src="/images/cm/carte-avantages.jpg" alt="Carte d'ambassadeur et ses avantages : attestation de bénévolat, accès à des formations, priorité aux événements" loading="lazy"><figcaption>Ses avantages : attestation, formations, priorité aux événements</figcaption></figure>
+      </div>
+      <div class="car-ctl">
+        <button type="button" class="car-btn" data-prev aria-label="Image précédente">‹</button>
+        <div class="car-dots" role="tablist"></div>
+        <button type="button" class="car-btn" data-next aria-label="Image suivante">›</button>
+      </div>
+      <p class="car-note">Visuels d'illustration créés avec l'aide de l'intelligence artificielle ; les personnes représentées sont fictives.</p>
+    </div>
+    <div class="cta" style="margin-top:28px">
+      <a class="btn btn-ochre" href="hackathon-2027/">Voir la page du hackathon</a>
+      <a class="btn btn-line" href="#contact">Devenir bénévole ou coach</a>
     </div>
   </div>
 </section>
@@ -315,5 +363,30 @@ footer{border-top:3px solid var(--gold)}
   </div>
 </footer>
 
+
+<script>
+{
+const car=document.querySelector('[data-car]');
+if(car){
+  const track=car.querySelector('.car-track'),items=[...track.children],dots=car.querySelector('.car-dots');
+  let i=0,timer=null;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  items.forEach((_,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Image '+(k+1));b.addEventListener('click',()=>{go(k);restart()});dots.appendChild(b)});
+  const mark=()=>[...dots.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i?'true':'false'));
+  function go(k){i=(k+items.length)%items.length;track.scrollTo({left:items[i].offsetLeft-track.offsetLeft,behavior:reduce?'auto':'smooth'});mark()}
+  function nearest(){let best=0,d=1e9;items.forEach((it,k)=>{const dd=Math.abs(it.offsetLeft-track.offsetLeft-track.scrollLeft);if(dd<d){d=dd;best=k}});return best}
+  car.querySelector('[data-prev]').addEventListener('click',()=>{go(nearest()-1);restart()});
+  car.querySelector('[data-next]').addEventListener('click',()=>{go(nearest()+1);restart()});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(nearest()+1);restart()}if(e.key==='ArrowLeft'){e.preventDefault();go(nearest()-1);restart()}});
+  let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{i=nearest();mark()},120)});
+  function start(){if(reduce)return;stop();timer=setInterval(()=>{const end=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;go(end?0:nearest()+1)},4000)}
+  function stop(){if(timer){clearInterval(timer);timer=null}}
+  function restart(){stop();start()}
+  car.addEventListener('mouseenter',stop);car.addEventListener('mouseleave',start);
+  car.addEventListener('focusin',stop);car.addEventListener('focusout',start);
+  mark();start();
+}
+}
+</script>
 </body>
 </html>
