@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'Odyssée de l'environnement — Éco-innovation &amp; solidarité internationale</title>
-<meta name="description" content="ASBL d'éco-innovation. Mobilisation citoyenne, Green Hackathon et incubation des équipes lauréates dans les villes des pays en voie de développement.">
+<title>L'Odyssée de l'environnement — Faire du bien aux gens et à l'environnement</title>
+<meta name="description" content="Organisation de solidarité belgo-camerounaise : actions pour l'environnement, aide aux familles et bourses pour les étudiants, financées par nos événements et le Fonds de Solidarité Odyssée.">
 <link rel="canonical" href="https://odyssee-env.org/">
 <meta property="og:title" content="L'Odyssée de l'environnement">
-<meta property="og:description" content="La technique existe. Ce qui manque, c'est l'organisation.">
+<meta property="og:description" content="Faire du bien aux gens et à l'environnement.">
 <meta property="og:url" content="https://odyssee-env.org/">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://odyssee-env.org/images/hero.jpg">
 <meta name="theme-color" content="#0F3D2A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3D2A'/%3E%3Cpath d='M16 26V10' stroke='%23A8D64B' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16 16c0-4.4 3.6-8 8-8 0 4.4-3.6 8-8 8zM16 21c0-4.4-3.6-8-8-8 0 4.4 3.6 8 8 8z' fill='%23A8D64B'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%23F2C230'/%3E%3Cpath d='M166 346 Q157 157 355 157 Q346 346 166 346 Z' fill='%2314463A'/%3E%3Cline x1='181' y1='331' x2='310' y2='202' stroke='%23F2C230' stroke-width='18' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --forest:#0F3D2A; --deep:#08241A; --leaf:#1F9D55; --lime:#B5DC4F;
-  --ochre:#E8871E; --ochre-dk:#C76D0C; --mist:#EDF2EA; --white:#fff;
-  --ink:#10241A; --muted:#4E6357; --line:rgba(15,61,42,.14);
-  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
-  --body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  --forest:#16305c; --deep:#0f2244; --leaf:#9a7428; --lime:#f2c230;
+  --ochre:#e07b1a; --ochre-dk:#c0640f; --mist:#f3efe4; --white:#fff;
+  --ink:#2a2a2a; --muted:#5d5d5d; --line:rgba(22,48,92,.15);
+  --display:"Gelasio",Georgia,"Times New Roman",serif;
+  --body:"Gelasio",Georgia,"Times New Roman",serif;
+  --cream:#fdfaf3; --gold:#c9a35a;
   --maxw:1240px;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -74,7 +75,7 @@ figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
 .on-dark .link{color:#fff}
 
 /* navigation */
-.nav{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:70;background:rgba(253,250,243,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:1 1 auto;min-width:0}
 .brand .badge{width:40px;height:40px;border-radius:10px;background:var(--forest);display:grid;place-items:center}
@@ -88,7 +89,7 @@ figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
 .nav-toggle{display:none;width:46px;height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;align-items:center;justify-content:center;padding:0;color:var(--forest)}
 .nav-toggle svg{width:22px;height:22px}
 .nav-toggle[aria-expanded="true"] .ico-menu,.nav-toggle[aria-expanded="false"] .ico-close{display:none}
-.nav-panel{position:fixed;inset:72px 0 0 0;background:#fff;z-index:60;overflow-y:auto;padding:24px clamp(20px,4vw,48px) 40px}
+.nav-panel{position:fixed;inset:72px 0 0 0;background:var(--cream);z-index:60;overflow-y:auto;padding:24px clamp(20px,4vw,48px) 40px}
 .nav-panel[hidden]{display:none}
 .nav-panel ul{list-style:none;margin:0 0 24px;padding:0}
 .nav-panel a:not(.btn){display:block;padding:15px 0;font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -98,7 +99,7 @@ figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
 /* hero */
 .hero{padding:clamp(40px,6vw,80px) 0 0;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(44px,7vw,98px);color:var(--forest);letter-spacing:-.04em;line-height:.94;font-weight:800;margin-bottom:28px}
+.hero h1{font-size:clamp(44px,7vw,98px);color:var(--forest);letter-spacing:-.04em;line-height:.94;font-weight:700;margin-bottom:28px}
 .hero h1 span{display:block;color:var(--leaf)}
 .hero .lead{margin-bottom:34px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -125,7 +126,7 @@ figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
 .proof{background:var(--forest);color:#fff;padding:clamp(36px,4vw,52px) 0}
 .proof ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .proof li{border-left:2px solid rgba(181,220,79,.5);padding-left:20px}
-.proof strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(40px,4.4vw,60px);line-height:1;letter-spacing:-.04em;color:var(--lime)}
+.proof strong{display:block;font-family:var(--display);font-weight:700;font-size:clamp(40px,4.4vw,60px);line-height:1;letter-spacing:-.04em;color:var(--lime)}
 .proof span{display:block;font-size:16px;color:rgba(255,255,255,.82);margin-top:8px;line-height:1.35;max-width:22ch}
 @media(max-width:820px){.proof ul{grid-template-columns:repeat(2,1fr);row-gap:32px}}
 
@@ -141,7 +142,7 @@ figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
 .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,40px);counter-reset:f}
 .flow li{counter-increment:f;position:relative}
 .flow .ph{aspect-ratio:4/3;margin-bottom:22px}
-.flow .n{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-family:var(--display);font-weight:800;font-size:15px;color:var(--leaf)}
+.flow .n{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-family:var(--display);font-weight:700;font-size:15px;color:var(--leaf)}
 .flow .n::before{content:counter(f);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--forest);color:var(--lime);font-size:17px}
 .flow .n::after{content:"";flex:1;height:2px;background:var(--line)}
 .flow li:last-child .n::after{display:none}
@@ -272,6 +273,56 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:16px;top:12px;z-index:99;background:#fff;color:var(--forest);padding:10px 16px;border-radius:6px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Identité « documents officiels » : crème, bleu marine, or, Gelasio */
+body{background:var(--cream)}
+h1,h2,h3{letter-spacing:-.005em;font-variation-settings:normal;line-height:1.12}
+h1{font-weight:700}
+.brand .badge{width:46px;height:46px;border-radius:50%;background:none}
+.brand .badge svg{width:46px;height:46px}
+.brand b{font-size:clamp(16px,4.2vw,21px);letter-spacing:0;color:var(--forest)}
+.brand b .o{color:var(--ochre)}
+.brand small{font-style:italic;letter-spacing:.06em;color:#a8946a}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.btn{border-radius:4px;letter-spacing:.02em}
+.nav-links a{font-weight:600}
+.nav-links a:hover{border-bottom-color:var(--gold)}
+footer{border-top:3px solid var(--gold)}
+.hero h1{font-size:clamp(38px,5.2vw,68px);letter-spacing:-.01em;line-height:1.08;font-weight:700}
+.hero h1 span{font-style:italic;font-weight:600;color:var(--gold)}
+.brand b{white-space:nowrap;font-size:clamp(15px,1.5vw,19px)}
+.nav-links{gap:16px}
+.nav-right{gap:18px}
+.nav .btn{padding:12px 18px;font-size:15px}
+.brand{flex:0 0 auto}
+.nav-links a{font-size:15px}
+.hero .kicker,.hero-kicker{color:var(--gold)}
+
+
+.route{background:var(--deep);color:#fff;padding:clamp(34px,4vw,56px) 0 clamp(30px,3.4vw,48px)}
+.route-ends{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:30px}
+.route-line{list-style:none;margin:0 4%;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.route-line::before{content:"";position:absolute;left:-4%;right:-4%;top:7px;height:2px;background:var(--gold)}
+.route-line li{position:relative;padding-top:30px}
+.route-line li::before{content:"";position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);background:var(--deep)}
+.route-line li.done::before{background:var(--ochre);border-color:var(--ochre)}
+.route-line b{display:block;font-size:12.5px;font-weight:600;letter-spacing:.07em;padding-right:10px;text-transform:uppercase;color:rgba(255,255,255,.85);white-space:nowrap}
+.route-line span{display:block;font-size:14px;font-style:italic;color:rgba(255,255,255,.55);margin-top:4px}
+@media(max-width:820px){.route-ends{display:none}.route-line{grid-template-columns:1fr;margin:0;gap:18px}.route-line::before{left:5px;right:auto;top:6px;bottom:6px;width:2px;height:auto}.route-line li{padding:0 0 0 30px}}
+.chain{list-style:none;margin:0 0 clamp(28px,3vw,40px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:c}
+.chain li{counter-increment:c;background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 22px 20px;position:relative}
+.chain li::before{content:counter(c);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--lime);font-weight:700;margin-bottom:12px}
+.chain li:not(:last-child)::after{content:"›";position:absolute;right:-15px;top:50%;transform:translateY(-50%);font-size:28px;color:var(--gold)}
+.chain b{display:block;font-size:20px;color:var(--forest);margin-bottom:4px}
+.chain span{color:var(--muted);font-size:16px}
+.fund{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);background:var(--mist);border-radius:6px;padding:clamp(24px,3vw,40px)}
+.fund h3{color:var(--forest);margin-bottom:10px}
+.fund p{color:var(--muted);margin:0}
+.fund ul{margin:0;padding-left:20px;color:var(--ink)}
+.fund li{margin-bottom:8px}
+@media(max-width:820px){.chain{grid-template-columns:1fr 1fr}.chain li::after{display:none}.fund{grid-template-columns:1fr}}
+@media(max-width:520px){.chain{grid-template-columns:1fr}}
+.proof-k{margin:0 0 20px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
@@ -280,15 +331,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="L'Odyssée de l'environnement, retour en haut de page">
-      <span class="badge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V11" stroke="#B5DC4F" stroke-width="2.4" stroke-linecap="round"/><path d="M16 17c0-4.4 3.6-8 8-8 0 4.4-3.6 8-8 8zM16 22c0-4.4-3.6-8-8-8 0 4.4 3.6 8 8 8z" fill="#B5DC4F"/></svg></span>
-      <span><b>L'Odyssée de l'environnement</b><small>ASBL d'éco-innovation</small></span>
+      <span class="badge"><svg viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#F2C230"/><path d="M166 346 Q157 157 355 157 Q346 346 166 346 Z" fill="#14463A"/><line x1="181" y1="331" x2="310" y2="202" stroke="#F2C230" stroke-width="18" stroke-linecap="round"/></svg></span>
+      <span><b>L'<span class="o">O</span>dyssée de l'environnement</b><small>ASBL · basée à Bruxelles</small></span>
     </a>
     <div class="nav-right">
       <nav aria-label="Navigation principale">
         <ul class="nav-links">
           <li><a href="#association">L'association</a></li>
           <li><a href="#edition">L'édition 2026</a></li>
-          <li><a href="#laureats">Les lauréats</a></li>
+          <li><a href="#fonds">Le Fonds</a></li>
           <li><a href="#projet">Calendrier</a></li>
           <li><a href="#partenaires">Partenaires</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -307,7 +358,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
     <li><a href="#association">L'association</a></li>
     <li><a href="#domaines">Nos domaines</a></li>
     <li><a href="#edition">L'édition 2026</a></li>
-    <li><a href="#laureats">Les lauréats</a></li>
+    <li><a href="#fonds">Le Fonds</a></li>
     <li><a href="#projet">Calendrier</a></li>
     <li><a href="#anteriorite">Antériorité</a></li>
     <li><a href="#partenaires">Partenaires</a></li>
@@ -323,11 +374,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <h1>La technique existe. <span>Ce qui manque, c'est l'organisation.</span></h1>
-        <p class="lead">Dans les quartiers des villes en voie de développement, les déchets s'accumulent alors que les solutions sont connues. Nous mobilisons les habitants d'un quartier, réunissons étudiants et ingénieurs le temps d'un sprint pour concevoir des réponses utilisables sur place, puis accompagnons les équipes retenues pendant deux ans.</p>
+        <h1>Faire du bien aux gens <span>et à l'environnement.</span></h1>
+        <p class="lead">L'Odyssée de l'environnement est une organisation de solidarité, apolitique et sans but lucratif, basée à Bruxelles et ouverte à tous les pays. Autour de nos événements — courses, hackathons, actions de terrain — nous rassemblons bénévoles, membres, partenaires et donateurs pour agir concrètement et aider celles et ceux que nous pouvons aider.</p>
         <div class="cta">
           <a class="btn btn-ochre" href="#soutenir">Devenir partenaire</a>
-          <a class="btn btn-line" href="#edition">Voir l'édition 2026</a>
+          <a class="btn btn-line" href="#projet">Nos prochains événements</a>
         </div>
       </div>
       <div class="hero-photos">
@@ -335,14 +386,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
         <figure class="ph b"><img src="images/terrain.jpg" alt="Éco-bénévoles en gilets réfléchissants, sacs de collecte en main, au point de départ de l'Opération Quartier Propre près de Yoyo-Bar, Cité Verte, Yaoundé II"></figure>
       </div>
     </div>
-    <div class="backers">
-      <p>Soutien ponctuel pour l'événement</p>
     </div>
+</section>
+<!-- PARCOURS -->
+<section class="route" id="route" aria-label="Nos événements, de Bruxelles au monde">
+  <div class="wrap">
+    <div class="route-ends"><span>Basée à Bruxelles</span><span>Ouverte à tous les pays</span></div>
+    <ol class="route-line">
+      <li class="done"><b>Yaoundé · juil. 2026</b><span>Green Hackathon #1</span></li>
+      <li><b>Bruxelles · avr. 2027</b><span>Brussels Green Hackathon</span></li>
+      <li><b>Yaoundé · juil. 2027</b><span>Green Hackathon #2</span></li>
+      <li><b>Kinshasa · juil. 2027</b><span>10 KM de l'Odyssée</span></li>
+      <li><b>Yaoundé · août 2027</b><span>10 KM de Yaoundé</span></li>
+    </ol>
   </div>
 </section>
-
 <div class="proof">
   <div class="wrap">
+    <p class="proof-k">Green Hackathon Yaoundé #1 · juillet 2026</p>
     <ul>
       <li><strong>9</strong><span>équipes pluridisciplinaires en compétition</span></li>
       <li><strong>10 h</strong><span>de sprint, jusqu'au Grand Oral devant jury</span></li>
@@ -357,10 +418,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
   <div class="wrap assoc">
     <div>
       <p class="kicker">Qui nous sommes</p>
-      <blockquote>« Quand la science, la diplomatie et l'énergie de la jeunesse s'unissent de concert, les barrières environnementales reculent pour laisser place à l'éco-innovation durable. »</blockquote>
+      <blockquote>« Une idée simple : faire du bien aux gens et à l'environnement. »</blockquote>
       <div class="body">
-        <p>L'Odyssée de l'environnement est une ASBL de droit belge, dont le siège est établi en Région de Bruxelles-Capitale. Elle poursuit et structure l'initiative fondée sous le nom <strong>L'Odyssée Express</strong> par Gédéon Sylvestre Tchuisseu, étudiant ingénieur à l'École polytechnique de Bruxelles (ULB).</p>
-        <p>Notre méthode vient du concours <em>L'Odyssée de l'Objet</em> du Service public de Wallonie : partir d'un problème réel, imposer un temps court, exiger un jury. Nous l'appliquons aux problèmes environnementaux urbains des pays en voie de développement, là où ils se posent, avec ceux qui les vivent.</p>
+        <p>L'Odyssée de l'environnement est une <strong>ASBL de droit belge</strong>, dont le siège est à Bruxelles (BCE 1040.785.551). Basée en Belgique, elle est ouverte à tous les pays : partout où des personnes veulent agir, elle peut s'appuyer sur des associations partenaires, comme <strong>L'Odyssée de l'environnement au Cameroun</strong>, déclarée à Yaoundé (récépissé n° 3059 du 1<sup>er</sup> décembre 2026).</p>
+        <p>Autour de nos événements, nous rassemblons des personnes de bonne volonté pour mener des actions concrètes : agir pour l'environnement, soutenir les familles en difficulté et accompagner la relève. Le tout dans le prolongement de l'initiative lancée en 2026 sous le nom <strong>L'Odyssée Express</strong>.</p>
       </div>
       <a class="link" href="#anteriorite">Voir notre parcours</a>
     </div>
@@ -375,32 +436,60 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
 <section class="mist" id="domaines">
   <div class="wrap">
     <div class="head">
-      <h2>Trois domaines, un enchaînement.</h2>
-      <p class="lead">Mobiliser le quartier, faire concevoir des solutions, accompagner celles qui tiennent la route. Chaque domaine alimente le suivant.</p>
+      <h2>Trois engagements, une même idée.</h2>
+      <p class="lead">Agir pour l'environnement, aider les familles, soutenir la relève : chacun de nos événements sert ces trois engagements.</p>
     </div>
     <ol class="flow">
       <li>
         <div class="ph"><img src="images/dom1.jpg" alt="Éco-bénévoles en gilets réfléchissants réunis dans une rue de la Cité Verte" loading="lazy"></div>
-        <p class="n">Le quartier</p>
-        <h3>Mobilisation citoyenne</h3>
-        <p>Une opération de terrain avec les habitants : sensibilisation, distribution de sacs de tri, collecte, et relevé de la typologie des déchets rue par rue. Ces données deviennent la base technique du sprint du lendemain.</p>
+        <p class="n">L'environnement</p>
+        <h3>Agir pour l'environnement</h3>
+        <p>Des actions concrètes et positives avec la jeunesse et les communautés : sensibilisation, propreté des quartiers, reboisement et innovation verte.</p>
       </li>
       <li>
         <div class="ph"><img src="images/gal5.jpg" alt="Deux participantes travaillant sur un ordinateur portable pendant le sprint d'innovation" loading="lazy"></div>
-        <p class="n">Le sprint</p>
-        <h3>Green Hackathon</h3>
-        <p>Dix heures de sprint, des équipes pluridisciplinaires d'informaticiens, d'ingénieurs et de designers, un encadrement méthodologique en éco-conception, et un Grand Oral devant jury officiel.</p>
+        <p class="n">Les familles</p>
+        <h3>Aider les familles</h3>
+        <p>Soutenir, avec des structures partenaires, les familles en difficulté, en particulier là où l'environnement rend la vie plus dure : accès aux soins, à l'eau potable, accompagnement.</p>
       </li>
       <li>
         <div class="ph"><img src="images/dom3.jpg" alt="Équipe lauréate et jury du Green Hackathon réunis autour de l'écharpe belge" loading="lazy"></div>
-        <p class="n">Les deux ans qui suivent</p>
-        <h3>Incubation des lauréats</h3>
-        <p>Vingt-quatre mois d'accompagnement sous convention écrite : structuration, business plan, préparation au pitch, mise en réseau et recherche de financements. Les porteurs gardent la propriété intellectuelle et le pouvoir de décision.</p>
+        <p class="n">La relève</p>
+        <h3>Soutenir la relève</h3>
+        <p>Des bourses et des aides pour des étudiants camerounais des filières environnementales en difficulté de financement, et l'accompagnement des jeunes porteurs de solutions et d'emplois verts.</p>
       </li>
     </ol>
   </div>
 </section>
 
+
+<!-- FONDS -->
+<section id="fonds">
+  <div class="wrap">
+    <div class="head">
+      <h2>Comment ça marche.</h2>
+      <p class="lead">Nos événements rassemblent et récoltent, le Fonds redistribue, les familles et les étudiants en bénéficient.</p>
+    </div>
+    <ol class="chain">
+      <li><b>Nos événements</b><span>Courses, hackathons, actions de terrain</span></li>
+      <li><b>La récolte</b><span>Bénévoles, membres, dons, partenaires, mécénat</span></li>
+      <li><b>Le Fonds Odyssée</b><span>Un fonds de solidarité géré avec transparence</span></li>
+      <li><b>L'aide</b><span>Bourses, soutien aux familles, actions pour l'environnement</span></li>
+    </ol>
+    <div class="fund">
+      <div>
+        <h3>Le Fonds de Solidarité Odyssée</h3>
+        <p>Le Fonds est le cœur de notre action. Il réunit les ressources et les affecte à des aides concrètes : bourses aux étudiants, aide à l'accès aux soins par des structures partenaires, soutien aux familles, actions pour l'environnement.</p>
+      </div>
+      <ul>
+        <li>Le Fonds est porté par l'association, sans but lucratif ; chaque contribution est suivie.</li>
+        <li>Les aides et les bourses suivent des critères clairs ; chaque remise fait l'objet d'un reçu.</li>
+        <li>Même lors d'un événement, les fonds passent par le Fonds : jamais d'espèces « de la main à la main ».</li>
+        <li>Nous rendons compte de notre action : familles aidées, bourses accordées, usage des fonds.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <!-- ÉDITION 2026 -->
 <section class="on-dark" id="edition">
   <div class="wrap">
@@ -482,28 +571,28 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
 <section class="mist" id="projet">
   <div class="wrap">
     <div class="head">
-      <h2>Ce que nous préparons maintenant.</h2>
-      <p class="lead">Chaque ville organise son propre Green Hackathon, avec ses habitants, ses étudiants et ses partenaires.</p>
+      <h2>Nos prochains événements.</h2>
+      <p class="lead">Chaque événement rassemble, mobilise et alimente le Fonds de Solidarité Odyssée.</p>
     </div>
     <div class="next">
       <div class="feature">
-        <span class="status">Recrutement des équipes</span>
-        <h3>Green Hackathon Yaoundé #2</h3>
-        <p class="when">Samedi 3 juillet 2027, Yaoundé.</p>
-        <p>Deuxième édition à Yaoundé, un an après la première. Les équipes sont recrutées dans les universités et grandes écoles ; elles recevront un problème environnemental réel de la ville environ trois mois avant la finale, et présenteront rapport et prototype devant le jury.</p>
+        <span class="status">Candidatures jusqu'au 5 février 2027</span>
+        <h3>Brussels Green Hackathon</h3>
+        <p class="when">Finale le samedi 24 avril 2027, Bruxelles.</p>
+        <p>Dix équipes de cinq étudiant·e·s travaillent pendant dix semaines sur un problème environnemental réel de la Région bruxelloise, accompagnées chacune par un coach professionnel, puis présentent rapport et prototype devant un jury.</p>
         <div class="cta">
-          <a class="btn btn-ochre" href="https://forms.cloud.microsoft/e/PWVp22ZkW8">Inscrire une équipe</a>
-          <a class="btn btn-line" href="https://odyssee-env.org/cameroun/hackathon-2027/">Voir la page du hackathon</a>
-          <a class="btn btn-line" href="mailto:contact@odyssee-env.org?subject=Partenariat%20Green%20Hackathon%20Yaound%C3%A9%20%232">Soutenir cette édition</a>
+          <a class="btn btn-ochre" href="https://forms.cloud.microsoft/e/c7bAQcTKGP">Inscrire une équipe</a>
+          <a class="btn btn-line" href="mailto:contact@odyssee-env.org?subject=Coach%20-%20Brussels%20Green%20Hackathon%202027">Devenir coach</a>
         </div>
       </div>
       <div>
         <ol class="dates">
-          <li><time datetime="2027-04-03">3 avril 2027</time><span><b>Green Hackathon Kinshasa</b><span>République démocratique du Congo</span></span></li>
-          <li><time datetime="2027-04-23">23 – 24 avril 2027</time><span><b>Brussels Green Hackathon</b><span>Région de Bruxelles-Capitale</span></span></li>
-          <li><time datetime="2027-07-03">3 juillet 2027</time><span><b>Green Hackathon Yaoundé #2</b><span>Cameroun</span></span></li>
+          <li><time datetime="2027-04-24">24 avril 2027</time><span><b>Brussels Green Hackathon</b><span>Bruxelles, Belgique</span></span></li>
+          <li><time datetime="2027-07-03">3 juillet 2027</time><span><b>Green Hackathon Yaoundé #2</b><span>Yaoundé, Cameroun · <a class="link" href="https://odyssee-env.org/cameroun/hackathon-2027/">la page du hackathon</a></span></span></li>
+          <li><time datetime="2027-07-10">10 juillet 2027</time><span><b>10 KM de l'Odyssée de Kinshasa</b><span>Kinshasa, RD Congo · course solidaire</span></span></li>
+          <li><time datetime="2027-08-21">21 août 2027</time><span><b>10 KM de Yaoundé</b><span>Yaoundé, Cameroun · course solidaire</span></span></li>
         </ol>
-        <p class="dates-note">Une édition européenne de clôture rassemblera les lauréats des éditions sur le terrain pour présenter leurs projets à des universités, incubateurs et entreprises partenaires.</p>
+        <p class="dates-note">Les courses ont lieu sous réserve des autorisations des autorités compétentes. Une partie des recettes de chaque course alimente le Fonds de Solidarité Odyssée.</p>
       </div>
     </div>
   </div>
@@ -556,31 +645,31 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
   <div class="wrap">
     <div class="partner">
       <div>
-        <p class="kicker" style="color:var(--lime)">Entreprises, communes, fondations</p>
-        <h2>Associez votre nom à une édition.</h2>
-        <p class="lead">Dites-nous en une ligne ce que vous voulez soutenir ou organiser. Nous répondons avec un format, un calendrier et un budget.</p>
+        <p class="kicker">Entreprises, communes, fondations</p>
+        <h2>Associez votre nom à une cause concrète.</h2>
+        <p class="lead">Votre soutien finance des bourses d'études, l'aide aux familles et des actions pour l'environnement. Nous vous remettons un reçu et un compte rendu de son utilisation.</p>
         <a class="btn btn-ochre" href="mailto:contact@odyssee-env.org?subject=Partenariat%20-%20L%27Odyss%C3%A9e%20de%20l%27environnement">Proposer un partenariat</a>
       </div>
       <ul class="offers">
-        <li><b>Parrainer une édition</b><span>Yaoundé, Kinshasa ou Bruxelles : votre soutien finance la mobilisation, le sprint et l'accompagnement des lauréats.</span></li>
-        <li><b>Siéger au jury ou encadrer une équipe</b><span>Vos experts évaluent les projets au Grand Oral ou accompagnent une équipe pendant le sprint.</span></li>
-        <li><b>Rencontrer les finalistes</b><span>Après la finale, vous pouvez proposer stages et partenariats aux équipes, sans influence sur le classement.</span></li>
+        <li><b>Mécénat ou don</b><span>Un don ponctuel ou récurrent au Fonds de Solidarité Odyssée.</span></li>
+        <li><b>Partenariat événementiel</b><span>Associez votre marque à nos événements, dont le Brussels Green Hackathon, avec une convention qui précise la visibilité.</span></li>
+        <li><b>Dons en nature ou en compétences</b><span>Matériel, expertise, ou vos collaborateurs comme coachs des équipes.</span></li>
       </ul>
     </div>
     <div class="other">
       <div>
         <h3>Devenir membre</h3>
-        <p>Les membres participent à l'assemblée générale, sont invités à toutes les activités et orientent les priorités de l'association. Les mandats d'administrateur sont exercés à titre gratuit.</p>
+        <p>Les membres soutiennent le projet de l'association et sont invités à ses activités et à l'assemblée générale. Cotisation annuelle : 20 €, ou 10 € pour les étudiant·e·s.</p>
         <div class="act">
           <a class="btn btn-forest" href="mailto:contact@odyssee-env.org?subject=Adh%C3%A9sion%20-%20L%27Odyss%C3%A9e%20de%20l%27environnement">Demander à adhérer</a>
         </div>
       </div>
       <div>
-        <h3>Donner du temps ou du matériel</h3>
+        <h3>Devenir bénévole ou coach</h3>
         <ul>
-          <li>Encadrer une équipe comme mentor</li>
-          <li>Prêter un lieu ou du matériel de collecte</li>
-          <li>Ouvrir votre réseau à une équipe lauréate</li>
+          <li>Aider à l'organisation de nos événements</li>
+          <li>Accompagner une équipe comme coach</li>
+          <li>Recevoir votre carte d'ambassadeur</li>
         </ul>
         <div class="act"><a class="btn btn-line" href="mailto:contact@odyssee-env.org?subject=B%C3%A9n%C3%A9volat%20-%20L%27Odyss%C3%A9e%20de%20l%27environnement">Proposer votre aide</a></div>
       </div>
@@ -602,7 +691,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offs
         <li><span class="k">Courriel</span><a class="v" href="mailto:contact@odyssee-env.org">contact@odyssee-env.org</a></li>
         <li><span class="k">Téléphone</span><a class="v" href="tel:+32465339448">+32 465 33 94 48</a></li>
         <li><span class="k">Siège de l'association</span><span class="plain">Boulevard de la Cambre 32/48, 1000 Bruxelles, Belgique</span></li>
-        <li><span class="k">Sur le terrain</span><span class="plain">Éditions et partenariats dans les pays en voie de développement. <a class="link" href="https://odyssee-env.org/cameroun/">Page Cameroun</a></span></li>
+        <li><span class="k">Dans le monde</span><span class="plain">Partout où nous agissons, avec des associations partenaires, dont L'Odyssée de l'environnement au Cameroun. <a class="link" href="https://odyssee-env.org/cameroun/">Page Cameroun</a></span></li>
       </ul>
     </div>
   </div>
