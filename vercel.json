@@ -1,16 +1,24 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/:path*",
+      "src": "/cameroun/journee-action\\.html",
+      "status": 308,
+      "headers": { "Location": "/cameroun/journee-action/" }
+    },
+    {
+      "src": "/((?!images/|js/|cameroun/|hackathon-bruxelles/|favicon|robots\\.txt|sitemap\\.xml).*)",
+      "has": [{ "type": "host", "value": "odyssee-env.com" }],
+      "dest": "/cameroun/$1"
+    },
+    {
+      "src": "/((?!images/|js/|cameroun/|hackathon-bruxelles/|favicon|robots\\.txt|sitemap\\.xml).*)",
+      "has": [{ "type": "host", "value": "www.odyssee-env.com" }],
+      "dest": "/cameroun/$1"
+    },
+    {
+      "src": "/((?!images/|js/|cameroun/|hackathon-bruxelles/|favicon|robots\\.txt|sitemap\\.xml).*)",
       "has": [{ "type": "host", "value": "cameroun.odyssee-env.org" }],
-      "destination": "/cameroun/:path*"
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/cameroun/journee-action.html",
-      "destination": "/cameroun/journee-action/",
-      "permanent": true
+      "dest": "/cameroun/$1"
     }
   ]
 }
