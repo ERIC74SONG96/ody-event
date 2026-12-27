@@ -11,45 +11,146 @@
 <meta property="og:image" content="https://www.odyssee-env.org/cameroun/hackathon-2027/banniere.jpg">
 <meta name="description" content="Yaoundé Green Hackathon 2027 : dix équipes de cinq étudiant·e·s, un problème environnemental réel de Yaoundé, 90 jours pour innover. Finale le samedi 3 juillet 2027 à Yaoundé. Candidatures jusqu'au 28 février 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Nunito:wght@400;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: énergique, jeune, engagé · IDEA: l'affiche de l'édition devenue site · PICTURE: l'affiche officielle de Yaoundé
-   COLOUR: vert forêt dominant, jaune soleil en accent, orange du chrono 90 jours · TYPE: Nunito 400–900
-   LAYOUT: bandeau logo, menu vert, bannière pleine largeur, sections alternées, appel final jaune */
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0e1a16);--soft:light-dark(#eef6ef,#14251f);--card:light-dark(#ffffff,#182c25);
-  --ink:light-dark(#13252b,#eaf2ec);--muted:light-dark(#4a5559,#b4c4bb);--line:light-dark(#dfe6e1,#2a3f37);
-  --green:#14463a;--green2:#1f6b3f;--leaf:#3c9a3c;--yellow:#f5d000;--orange:#f5821f;--max:1180px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Design repris du flyer v5 : vert forêt en tête, fond crème, accents orange,
+   titres Space Grotesk, texte Inter, cartes blanches arrondies, bandeau orange pour candidater. */
+:root{
+  --green:#17473b;--green2:#1f5a4b;--cream:#f8f5ee;--white:#ffffff;--orange:#f5821f;--orange2:#e0700f;
+  --ink:#16302a;--text:#33413c;--muted:#5d6a65;--line:#dfe4de;--max:1160px;
+  --head:"Space Grotesk",Arial,sans-serif;--body:Inter,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;font:17px/1.6 Nunito,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}p{margin:0;text-wrap:pretty}
-a{color:inherit}.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:12px 22px;border-radius:999px;font-weight:900;text-decoration:none;font-size:16px}
-.btn-y{background:var(--yellow);color:#13252b}.btn-y:hover{background:#ffe033}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:17px/1.6 var(--body);background:var(--cream);color:var(--text);overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--head);color:var(--ink);line-height:1.08;text-wrap:balance}
+p{margin:0;text-wrap:pretty}a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:12px;font:700 16px/1.2 var(--body);text-decoration:none;transition:background .15s,color .15s}
+.btn-o{background:var(--orange);color:#1b1b1b}.btn-o:hover{background:#ff9640}
 .btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green2)}
-.btn-l{border:2px solid #fff;color:#fff}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.btn-l{border:2px solid #fff;color:#fff}.btn-l:hover{background:#fff;color:var(--green)}
+.kicker{font:700 15px/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--orange)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* En-tête et menu */
+.top{background:var(--green);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}
+.org{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-weight:600;font-size:15px;line-height:1.25}
+.org small{display:block;color:#c9dcd3;font-weight:400}
+.menu{display:flex;gap:24px;align-items:center;list-style:none;margin:0;padding:0}
+.menu a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}.menu a:hover{color:var(--orange)}
+.menu .cta a{background:var(--orange);color:#1b1b1b;padding:9px 18px;border-radius:10px;white-space:nowrap;display:block}
+.menu .cta a:hover{background:#ff9640;color:#1b1b1b}
+@media(max-width:900px){.menu li:not(.cta){display:none}}
+@media(max-width:520px){.org small{display:none}.org{font-size:14px}}
+
+.top nav,.org svg{flex:none}
+@media(max-width:520px){.org svg{width:36px;height:36px}.menu .cta a{padding:9px 14px}}
+
+/* Héros */
+.hero{background:var(--green);color:#fff;padding:clamp(36px,6vw,64px) 0 clamp(44px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:40px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(44px,6.4vw,84px);font-weight:700;margin:16px 0 18px;letter-spacing:-.01em}
+.hero .lead{font-size:clamp(20px,2.4vw,28px);color:#eef3ef;margin-bottom:24px}
+.pills{display:flex;flex-wrap:wrap;gap:12px}
+.pill{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:10px;font-weight:700;font-size:17px}
+.pill.o{background:var(--orange);color:#1b1b1b}.pill.l{border:2px solid #fff;color:#fff}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.side{display:grid;justify-items:end;gap:26px}
+.logo-card{background:#fff;border-radius:18px;padding:14px 22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.logo-card svg{display:block;width:280px;max-width:62vw;height:auto}
+.circle{width:min(340px,70vw);aspect-ratio:1;border-radius:50%;border:8px solid var(--orange);overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.circle img{width:100%;height:100%;object-fit:cover;object-position:41% 50%;display:block}
+.ai{font-size:12px;color:#b9cfc5;text-align:right;max-width:340px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.side{justify-items:start;grid-template-columns:auto;order:-1}.circle{display:none}.ai{display:none}}
+
+/* Sections */
+section.block{padding:clamp(44px,6vw,72px) 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2.sec{font-size:clamp(30px,3.8vw,42px);font-weight:700}
+.sub{color:var(--muted);max-width:760px;margin:12px 0 28px;font-size:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+section.alt .card{background:var(--cream)}
+.card .num{font:700 44px/1 var(--head);color:var(--green)}
+.card h3{font-size:22px;margin:14px 0 8px}
+.card p,.card li{color:var(--text)}
+ul.dots{margin:0;padding-left:22px}ul.dots li{margin:8px 0}ul.dots li::marker{color:var(--ink)}
+@media(max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+
+/* Programme */
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--orange)}
+.tl li{position:relative;padding:0 0 22px 26px}
+.tl li::before{content:"";position:absolute;left:-10px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--cream);border:4px solid var(--orange)}
+.tl li.fin::before{background:var(--orange);border-color:var(--green)}
+.when{font:700 18px/1.3 var(--head);color:var(--green)}
+.tl p{color:var(--muted)}
+.score{display:grid;grid-template-columns:7fr 3fr;border-radius:16px;overflow:hidden;font-weight:600}
+.score div{padding:22px}.score .a{background:var(--green);color:#fff}.score .b{background:var(--orange);color:#1b1b1b}
+.score span{display:block;font:700 38px/1.1 var(--head)}
+@media(max-width:600px){.score{grid-template-columns:1fr}}
+.cities{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.city{border-radius:10px;padding:8px 16px;font-weight:700;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.city.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* Bandeau candidatures */
+.apply{background:var(--orange);color:#1b1b1b;border-radius:22px;padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+.apply h2{color:#1b1b1b;font-size:clamp(30px,4vw,46px)}
+.apply .url{font:700 clamp(17px,2vw,22px)/1.3 var(--head);margin-top:12px;overflow-wrap:anywhere}
+.apply p{margin-top:8px}
+.apply ol{margin:0;padding:22px 22px 22px 44px;background:rgba(255,255,255,.92);border-radius:16px;display:grid;gap:8px;font-weight:600}
+.apply .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:860px){.apply{grid-template-columns:1fr}}
+
+details.faq{background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+details.faq summary{cursor:pointer;font-weight:700;font-size:18px;color:var(--ink);min-height:28px}
+details.faq p{margin-top:10px;color:var(--muted)}
+
+.contact-line{margin-top:22px;font-size:17px}.contact-line b{color:var(--ink)}
+.contact-line a{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--muted)}
 </style>
 </head>
 <body>
 
-<style>
-.brand .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
-.brand .logo{background:#fff;border-radius:10px;padding:4px 8px;display:flex}
-.org{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:14px;line-height:1.2;color:var(--ink)}
-.menu{background:var(--green);position:sticky;top:0;z-index:5}
-.menu ul{list-style:none;margin:0 auto;padding:0 22px;max-width:var(--max);display:flex;gap:4px 26px;flex-wrap:wrap;align-items:center}
-.menu a{display:block;padding:16px 0;color:#fff;text-decoration:none;font-weight:800;font-size:16px}
-.menu a:hover{color:var(--yellow)}
-.menu li.cta-li{margin-left:auto}
-.menu li.cta-li a{background:var(--yellow);color:#13252b;padding:8px 18px;border-radius:999px}
-@media(max-width:760px){.menu ul{gap:0 16px}.menu a{padding:11px 0;font-size:15px}.menu li.cta-li{margin-left:0}}
-</style>
-<header class="brand">
+<header class="top">
   <div class="wrap">
-    <a class="logo" href="#concours" aria-label="Yaoundé Green Hackathon – Le défi de l'innovation verte, 90 jours"><svg style="width:260px;max-width:62vw;height:auto;display:block" viewBox="0 -16 580 216" aria-hidden="true">
+    <a class="org" href="../">
+      <svg width="44" height="44" viewBox="0 0 231 231" aria-hidden="true"><circle cx="115.5" cy="115.5" r="115.5" fill="#f2c230"/><path d="M59,172 C56,108 108,58 179,52 C176,116 124,168 59,172 Z" fill="#17473b"/><line x1="66" y1="165" x2="150" y2="79" stroke="#f2c230" stroke-width="9" stroke-linecap="round"/></svg>
+      <span>L'Odyssée de l'environnement au Cameroun<small>présente · 2e édition à Yaoundé</small></span>
+    </a>
+    <nav aria-label="Navigation">
+      <ul class="menu">
+        <li><a href="#concours">Le concours</a></li>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#participer">Pour qui ?</a></li>
+        <li><a href="#partenaires">Partenaires</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li class="cta"><a href="#candidater">Je candidate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Appel aux étudiant·e·s</div>
+      <h1>Yaoundé Green Hackathon</h1>
+      <p class="lead">Innover ensemble pour Yaoundé</p>
+      <div class="pills">
+        <span class="pill o">Finale le samedi 3 juillet 2027</span>
+        <span class="pill l">Yaoundé · lieu annoncé prochainement</span>
+        <span class="pill l">Participation gratuite</span>
+      </div>
+      <div class="btns"><a class="btn btn-o" href="#candidater">Je candidate</a><a class="btn btn-l" href="#partenaires">Devenir mentor ou partenaire</a></div>
+    </div>
+    <div class="side">
+      <div class="logo-card"><svg viewBox="0 -16 580 216" role="img" aria-label="Yaoundé Green Hackathon – Le défi de l'innovation verte, 90 jours">
   <g font-family="Nunito, Arial, sans-serif">
     <text x="4" y="64" font-size="42" font-weight="400" fill="#13252b" letter-spacing="1">YAOUNDÉ GREEN</text>
     <text x="0" y="130" font-size="58" font-weight="800" fill="#14463a" letter-spacing="-1">HACKATHON</text>
@@ -69,68 +170,15 @@ a{color:inherit}.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
       <line x1="0" y1="8" x2="0" y2="-22" stroke="#7fbf5a" stroke-width="2"/>
     </g>
   </g>
-</svg></a>
-    <a class="org" href="../">
-      <svg width="48" height="48" viewBox="0 0 231 231" aria-hidden="true"><circle cx="115.5" cy="115.5" r="115.5" fill="#f5d000"/><path d="M59,172 C56,108 108,58 179,52 C176,116 124,168 59,172 Z" fill="#14463a"/><line x1="66" y1="165" x2="150" y2="79" stroke="#f5d000" stroke-width="9" stroke-linecap="round"/></svg>
-      <span>Une initiative de<br>L'Odyssée de l'environnement au Cameroun</span>
-    </a>
-  </div>
-</header>
-<nav class="menu" aria-label="Navigation">
-  <ul>
-    <li><a href="#concours">Le concours</a></li>
-    <li><a href="#programme">Programme</a></li>
-    <li><a href="#participer">Participer</a></li>
-    <li><a href="#partenaires">Partenaires</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li class="cta-li"><a href="#candidater">Je candidate</a></li>
-  </ul>
-</nav>
-
-<style>
-.hero{background:var(--green);color:#fff}
-.hero img.ban{display:block;width:100%;height:auto;aspect-ratio:1199/330;object-fit:cover}
-.hero .bar{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;padding-top:34px;padding-bottom:40px}
-.hero h1{font-size:clamp(30px,4.4vw,46px);font-weight:900}
-.hero .lead{font-size:19px;color:#dcebe2;margin-top:12px;max-width:640px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.facts{display:grid;gap:10px}
-.fact{background:rgba(255,255,255,.08);border-left:4px solid var(--yellow);border-radius:4px;padding:10px 14px;font-weight:800}
-.fact small{display:block;font-weight:600;color:#c4dccd;font-size:14px}
-@media(max-width:820px){.hero .bar{grid-template-columns:1fr}}
-</style>
-<section class="hero" id="concours">
-  <img class="ban" src="banniere.jpg" fetchpriority="high" alt="Yaoundé Green Hackathon 2027, 2e édition. Des étudiant·e·s aux couleurs de L'Odyssée de l'environnement travaillent ensemble devant le Monument de la Réunification à Yaoundé.">
-  <div class="wrap bar">
-    <div>
-      <h1>Un vrai problème environnemental de Yaoundé. Dix équipes. 90 jours pour le résoudre.</h1>
-      <p class="lead">Le Yaoundé Green Hackathon réunit dix équipes de cinq étudiant·e·s des universités et grandes écoles du Cameroun. Elles étudient un défi réel de la ville, conçoivent une solution et la défendent devant un jury de professionnel·le·s lors de la finale.</p>
-      <div class="btns"><a class="btn btn-y" href="#candidater">Je candidate</a><a class="btn btn-l" href="#partenaires">Devenir mentor ou partenaire</a></div>
-    </div>
-    <div class="facts">
-      <div class="fact"><small>Finale</small>Samedi 3 juillet 2027</div>
-      <div class="fact"><small>Lieu</small>Yaoundé · annoncé prochainement</div>
-      <div class="fact"><small>Candidatures</small>Jusqu'au 28 février 2027 · gratuit</div>
+</svg></div>
+      <div class="circle"><img src="banniere.jpg" width="1199" height="330" alt="Des étudiant·e·s aux couleurs de L'Odyssée de l'environnement travaillent ensemble à Yaoundé."></div>
     </div>
   </div>
 </section>
 
-<style>
-section.block{padding:clamp(40px,6vw,64px) 0}section.soft{background:var(--soft)}
-h2.sec{font-size:clamp(28px,3.6vw,38px);font-weight:900;color:var(--ink)}
-.sub{color:var(--muted);max-width:760px;margin:12px 0 28px;font-size:18px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
-.card .num{width:46px;height:46px;border-radius:50%;background:var(--yellow);color:#13252b;font-weight:900;font-size:22px;display:grid;place-items:center}
-.card h3{font-size:21px;font-weight:900;margin:12px 0 8px;color:var(--ink)}
-.card p,.card li{color:var(--muted)}ul.clean{margin:0;padding-left:20px}ul.clean li{margin:5px 0}
-@media(max-width:820px){.g3,.g2{grid-template-columns:1fr}}
-</style>
-<section class="block">
+<section class="block" id="concours">
   <div class="wrap">
-    <h2 class="sec">Le concours</h2>
+    <h2 class="sec">Comment ça marche ?</h2>
     <p class="sub">Un hackathon de trois mois, pas de trois heures : les équipes ont le temps de comprendre le problème, d'aller sur le terrain et de construire une solution solide.</p>
     <div class="g3">
       <div class="card"><div class="num">1</div><h3>Forme ton équipe</h3><p>Cinq étudiant·e·s, idéalement de disciplines différentes. Seul·e ? Candidate quand même : nous t'aidons à trouver une équipe.</p></div>
@@ -140,22 +188,7 @@ h2.sec{font-size:clamp(28px,3.6vw,38px);font-weight:900;color:var(--ink)}
   </div>
 </section>
 
-<style>
-.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--leaf)}
-.tl li{position:relative;padding:0 0 22px 26px}
-.tl li::before{content:"";position:absolute;left:-10px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--leaf)}
-.tl li.fin::before{background:var(--yellow);border-color:var(--green)}
-.when{font-weight:900;color:var(--leaf);font-size:18px;white-space:nowrap}
-.tl p{color:var(--muted)}
-.score{display:grid;grid-template-columns:7fr 3fr;border-radius:10px;overflow:hidden;font-weight:800}
-.score div{padding:20px 22px}.score .a{background:var(--green);color:#fff}.score .b{background:var(--yellow);color:#13252b}
-.score span{display:block;font-size:34px;font-weight:900}
-.rollup{margin-top:24px;display:flex;gap:18px;align-items:center}
-.rollup img{width:120px;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);flex:none}
-.rollup p{color:var(--muted);font-size:16px}.rollup a{flex:none;display:block}
-@media(max-width:600px){.score{grid-template-columns:1fr}}
-</style>
-<section class="block soft" id="programme">
+<section class="block alt" id="programme">
   <div class="wrap g2">
     <div>
       <h2 class="sec">Programme</h2>
@@ -180,39 +213,27 @@ h2.sec{font-size:clamp(28px,3.6vw,38px);font-weight:900;color:var(--ink)}
   </div>
 </section>
 
-<style>
-.cities{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.city{border-radius:999px;padding:8px 16px;font-weight:800;background:var(--soft);color:var(--ink);border:1px solid var(--line);text-decoration:none}
-.city.on{background:var(--green);color:#fff;border-color:var(--green)}
-</style>
 <section class="block" id="participer">
   <div class="wrap">
-    <h2 class="sec">Participer</h2>
+    <h2 class="sec">Pour qui ?</h2>
     <p class="sub">Le format est né à Yaoundé en juillet 2026 : neuf équipes, un sprint d'innovation et un Grand Oral devant un jury officiel. Trois équipes lauréates sont aujourd'hui accompagnées. En 2027, il se déploie dans trois villes.</p>
     <div class="g2">
-      <div class="card"><h3>Pour qui ?</h3><ul class="clean"><li>Les étudiant·e·s des universités et grandes écoles du Cameroun.</li><li>Toutes les disciplines : sciences, ingénierie, informatique, environnement, économie, droit, urbanisme, sciences sociales, design…</li><li>Dix équipes de cinq sont sélectionnées.</li></ul></div>
-      <div class="card"><h3>Ce que tu y gagnes</h3><ul class="clean"><li>Des prix pour les meilleures équipes, avec nos partenaires.</li><li>La rencontre d'entreprises et d'institutions engagées, qui peuvent proposer stages ou partenariats après la finale.</li><li>Une expérience concrète à valoriser dans ton parcours.</li></ul></div>
+      <div class="card"><h3>Qui peut participer ?</h3><ul class="dots"><li>Les étudiant·e·s des universités et grandes écoles du Cameroun.</li><li>Toutes les disciplines : sciences, ingénierie, informatique, environnement, économie, droit, urbanisme, sciences sociales, design…</li><li>Dix équipes de cinq sont sélectionnées.</li></ul></div>
+      <div class="card"><h3>Ce que tu y gagnes</h3><ul class="dots"><li>Des prix pour les meilleures équipes, avec nos partenaires.</li><li>La rencontre d'entreprises et d'institutions engagées, qui peuvent proposer stages ou partenariats après la finale.</li><li>Une expérience concrète à valoriser dans ton parcours.</li></ul></div>
     </div>
-    <div class="cities" aria-label="Éditions 2027"><a class="city" href="https://www.odyssee-env.org/hackathon-bruxelles/">Bruxelles · avril 2027</a><span class="city on">Yaoundé · juillet 2027</span><span class="city">Kinshasa</span></div>
+    <div class="cities" aria-label="Éditions 2027"><a class="city" style="text-decoration:none" href="https://www.odyssee-env.org/hackathon-bruxelles/">Bruxelles · avril 2027</a><span class="city on">Yaoundé · juillet 2027</span><span class="city">Kinshasa</span></div>
   </div>
 </section>
 
-<style>
-.apply{background:var(--green);color:#fff;border-radius:14px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
-.apply h2{font-size:clamp(26px,3.4vw,36px);font-weight:900}
-.apply p{color:#dcebe2;margin-top:10px}
-.apply ol{margin:0;padding-left:22px;display:grid;gap:8px;color:#fff;font-weight:700}
-.mail{font-weight:900;color:var(--yellow);user-select:all;overflow-wrap:anywhere}
-@media(max-width:820px){.apply{grid-template-columns:1fr}}
-</style>
-<section class="block soft" id="candidater">
+<section class="block" id="candidater" style="padding-top:0">
   <div class="wrap">
     <div class="apply">
       <div>
         <h2>Candidatures ouvertes jusqu'au 28 février 2027</h2>
+        <div class="url">forms.cloud.microsoft/e/PWVp22ZkW8</div>
         <p>La participation est gratuite. Candidate en équipe de cinq, ou seul·e : nous constituons des équipes avec les candidatures individuelles.</p>
-        <div class="btns"><a class="btn btn-y" href="https://forms.cloud.microsoft/e/PWVp22ZkW8">Je candidate</a></div>
-        <p style="font-size:15px">Le formulaire prend environ 5 minutes. Une question ? <span class="mail">contact@odyssee-env.org</span></p>
+        <div class="btns"><a class="btn btn-g" href="https://forms.cloud.microsoft/e/PWVp22ZkW8">Je candidate</a></div>
+        <p style="margin-top:14px">Le formulaire prend environ 5 minutes.</p>
       </div>
       <ol>
         <li>Présente ton équipe ou ton profil.</li>
@@ -221,27 +242,23 @@ h2.sec{font-size:clamp(28px,3.6vw,38px);font-weight:900;color:var(--ink)}
         <li>Réponse par e-mail en mars 2027.</li>
       </ol>
     </div>
+    <p class="contact-line"><b>Une question ?</b> Écris-nous : <a href="mailto:contact@odyssee-env.org">contact@odyssee-env.org</a></p>
   </div>
 </section>
 
-<section class="block" id="partenaires">
+<section class="block alt" id="partenaires">
   <div class="wrap">
     <h2 class="sec">Partenaires et contributeurs</h2>
     <p class="sub">Le Yaoundé Green Hackathon se construit avec celles et ceux qui veulent faire avancer l'innovation environnementale à Yaoundé.</p>
     <div class="g3">
-      <div class="card"><h3>Mentors et jury</h3><p>Enseignant·e, chercheur·e, doctorant·e ou professionnel·le de l'environnement ? Accompagne une équipe d'avril à juillet, en présentiel ou à distance, ou siège au jury de la finale.</p><div class="btns"><a class="btn btn-g" href="https://forms.cloud.microsoft/e/UgYQi4efXu">Proposer mon aide</a></div></div>
-      <div class="card"><h3>Entreprises et fondations</h3><p>Soutenez une action environnementale concrète à Yaoundé et rencontrez de jeunes talents. Partenariats financiers à partir de 500 000 FCFA, ou en nature : salle, matériel, expertise, restauration.</p><div class="btns"><a class="btn btn-g" href="mailto:contact@odyssee-env.org?subject=Yaound%C3%A9%20Green%20Hackathon%20%E2%80%93%20Partenariat">Demander le dossier</a></div></div>
-      <div class="card"><h3>Bénévoles</h3><p>Accueil et logistique, communication, photo et vidéo, relations avec les universités : rejoins l'équipe d'organisation, en présentiel ou à distance. Attestation de bénévolat et carte d'ambassadeur à la clé.</p><div class="btns"><a class="btn btn-g" href="https://forms.cloud.microsoft/e/pJSRkmqjC3">Je deviens bénévole</a></div></div>
+      <div class="card"><h3>Mentors et jury</h3><p>Enseignant·e, chercheur·e, doctorant·e ou professionnel·le de l'environnement ? Accompagne une équipe d'avril à juillet, en présentiel ou à distance, ou siège au jury de la finale.</p><div style="margin-top:18px"><a class="btn btn-g" href="https://forms.cloud.microsoft/e/UgYQi4efXu">Proposer mon aide</a></div></div>
+      <div class="card"><h3>Entreprises et fondations</h3><p>Soutenez une action environnementale concrète à Yaoundé et rencontrez de jeunes talents. Partenariats financiers à partir de 500 000 FCFA, ou en nature : salle, matériel, expertise, restauration.</p><div style="margin-top:18px"><a class="btn btn-g" href="mailto:contact@odyssee-env.org?subject=Yaound%C3%A9%20Green%20Hackathon%20%E2%80%93%20Partenariat">Demander le dossier</a></div></div>
+      <div class="card"><h3>Bénévoles</h3><p>Accueil et logistique, communication, photo et vidéo, relations avec les universités : rejoins l'équipe d'organisation, en présentiel ou à distance. Attestation de bénévolat et carte d'ambassadeur à la clé.</p><div style="margin-top:18px"><a class="btn btn-g" href="https://forms.cloud.microsoft/e/pJSRkmqjC3">Je deviens bénévole</a></div></div>
     </div>
   </div>
 </section>
 
-<style>
-details.faq{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--yellow);border-radius:8px;padding:16px 20px;margin-bottom:12px}
-details.faq summary{cursor:pointer;font-weight:800;font-size:18px;min-height:28px}
-details.faq p{margin-top:10px;color:var(--muted)}
-</style>
-<section class="block soft" id="faq">
+<section class="block" id="faq">
   <div class="wrap">
     <h2 class="sec">FAQ</h2>
     <p class="sub">Les questions qu'on nous pose le plus souvent.</p>
@@ -254,25 +271,10 @@ details.faq p{margin-top:10px;color:var(--muted)}
   </div>
 </section>
 
-<style>
-.cta{background:var(--yellow);padding:40px 0;color:#13252b}
-.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.cta h2{font-size:clamp(24px,3.2vw,34px);font-weight:900}
-footer{background:var(--green);color:#d6e6dc;padding:34px 0;font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-footer strong{color:#fff}footer a{color:var(--yellow)}
-</style>
-<section class="cta">
-  <div class="wrap">
-    <h2>Ensemble, agissons pour un environnement durable.</h2>
-    <a class="btn btn-g" href="#candidater">Je candidate</a>
-  </div>
-</section>
-
 <footer id="contact">
   <div class="wrap">
-    <div><strong>L'Odyssée de l'environnement au Cameroun</strong><br>Yaoundé · avec l'ASBL L'Odyssée de l'environnement (BCE 1040.785.551)<br><a href="https://www.odyssee-env.org/">www.odyssee-env.org</a></div>
-    <div><strong>Contact</strong><br>contact@odyssee-env.org</div>
+    <span>L'Odyssée de l'environnement au Cameroun · Yaoundé · avec l'ASBL L'Odyssée de l'environnement (BCE 1040.785.551)</span>
+    <span><a href="https://www.odyssee-env.org/">www.odyssee-env.org</a> · contact@odyssee-env.org</span>
   </div>
 </footer>
 
